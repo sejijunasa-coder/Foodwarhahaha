@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Kitchen Recipes</title>
+
+<style>
+
+:root{
+--pink:#ff8acb;
+--purple:#a78bfa;
+--cream:#fff7fb;
+--text:#2d2d2d;
+}
+
+body{
+margin:0;
+background:linear-gradient(135deg,#fff7fb,#f4f3ff);
+font-family:"Poppins",sans-serif;
+color:var(--text);
+}
+
+/* HEADER */
+
+header{
+background:white;
+padding:20px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 20px rgba(0,0,0,0.08);
+}
+
+.logo{
+font-weight:bold;
+font-size:1.6rem;
+color:var(--pink);
+}
+
+.menu span{
+margin-left:25px;
+cursor:pointer;
+font-size:0.9rem;
+letter-spacing:1px;
+text-transform:uppercase;
+}
+
+.menu span:hover{
+color:var(--purple);
+}
+
+/* MAIN */
+
+main{
+max-width:850px;
+margin:50px auto;
+padding:20px;
+}
+
+.tab{
+display:none;
+}
+
+.tab.active{
+display:block;
+animation:slideUp .5s ease;
+}
+
+/* RECIPE CARD */
+
+.recipe-card{
+background:white;
+border-radius:25px;
+overflow:hidden;
+margin-bottom:30px;
+display:flex;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+transition:transform .3s;
+}
+
+.recipe-card:hover{
+transform:translateY(-5px) scale(1.02);
+}
+
+.recipe-img{
+width:200px;
+background:url("qwerty.jpg") no-repeat;
+background-size:cover;
+background-position:center;
+}
+
+.recipe-info{
+padding:25px;
+}
+
+.badge{
+background:#ffe6f3;
+color:#ff4fa3;
+padding:6px 14px;
+border-radius:20px;
+font-size:.8rem;
+font-weight:bold;
+}
+
+/* KITCHEN PANEL */
+
+.kitchen-box{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ANIMATION */
+
+@keyframes slideUp{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🍙 Food war kitchen</div>
+
+<div class="menu">
+<span onclick="switchTab('feed')">Recipes</span>
+<span onclick="switchTab('kitchen')">The Kitchen</span>
+</div>
+</header>
+
+<main>
+
+<div id="feed" class="tab active">
+
+<h1 style="margin-bottom:40px;">✨ Food war Season 7</h1>
+
+<div class="recipe-card">
+
+<div class="recipe-img"></div>
+
+<div class="recipe-info">
+<span class="badge">Healthy</span>
+<h3>Beef with vegetables</h3>
+<p>A cute anime-style breakfast made with tender beef and fresh vegetables.</p>
+</div>
+
+</div>
+
+</div>
+
+
+<div id="kitchen" class="tab">
+
+<div class="kitchen-box">
+<h1>🍜 Food war kitchen</h1>
+<p>
+Our kitchen is inspired by cozy anime cooking scenes.
+Fresh ingredients, relaxing vibes, and colorful food that looks straight out of a Studio Ghibli moment.
+</p>
+</div>
+
+</div>
+
+</main>
+
+<script>
+
+function switchTab(name){
+const tabs=document.querySelectorAll(".tab");
+
+tabs.forEach(tab=>{
+tab.classList.remove("active");
+});
+
+document.getElementById(name).classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
